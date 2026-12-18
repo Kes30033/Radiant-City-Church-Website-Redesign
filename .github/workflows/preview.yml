@@ -1,0 +1,41 @@
+name: Publish preview to GitHub Pages
+
+# Publishes site/ as a private-ish preview for the church leaders.
+# The preview is kept out of search engines so it never competes with
+# radiantcitychurch.org. Remove the noindex step when this becomes the real site.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Keep the preview out of search engines
+        run: |
+          cp -r site _preview
+          find _preview -name '*.html' -exec sed -i \
+            "s|<meta name='robots' content='[^']*' />|<meta name='robots' content='noindex, nofollow' />|" {} +
+          printf 'User-agent: *\nDisallow: /\n' > _preview/robots.txt
+          touch _preview/.nojekyll
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _preview
+      - id: deployment
+        uses: actions/deploy-pages@v5
