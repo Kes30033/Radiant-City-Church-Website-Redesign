@@ -57,3 +57,10 @@ python3 tools/strip.py mirror      # remove analytics and WordPress-only scripts
 Elementor loads some scripts on demand (`wp-content/plugins/elementor/assets/js/chunks/`,
 `elementor-pro/assets/js/*.bundle.min.js`); copy those across from `site/` or download them
 again. `tools/check.js` (Playwright) opens every page and lists any missing file.
+
+## Shareable preview
+
+`.github/workflows/preview.yml` publishes `site/` to GitHub Pages on every push to `main`.
+The preview is marked `noindex` and has a `robots.txt` that blocks crawlers, so it never
+shows up in search results next to the real site. Drop that step when this goes live on
+the church's domain.
