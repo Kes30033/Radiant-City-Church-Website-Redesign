@@ -1,0 +1,10 @@
+				@font-face {
+					font-family: 'neutra';
+					src: url('5640NEUTRA.woff2') format('woff2'),
+						url('5640NEUTRA.woff') format('woff');
+					   font-display: auto;
+				}
+
+				.neutra{font-family: 'neutra' !important;}
+
+		

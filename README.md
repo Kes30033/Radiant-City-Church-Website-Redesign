@@ -1,3 +1,59 @@
 # Radiant City Church website
 
-Redesign of https://radiantcitychurch.org.
+A one-to-one static copy of https://radiantcitychurch.org, taken on 18 December 2026.
+It is the starting point for the redesign. No domain is connected yet; that waits for
+approval from the church leaders.
+
+## What's here
+
+- `site/` – the full website: 57 pages (every page, event and archive page in the live
+  site's sitemap) plus all the images, fonts, styles and scripts they use. Every file is
+  served locally; nothing loads from the WordPress server.
+- `tools/` – the scripts used to build the copy, so it can be refreshed from the live site.
+
+## Preview it
+
+```sh
+cd site
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. Any static host (Netlify, Cloudflare Pages, GitHub Pages,
+Vercel) can serve the `site/` folder as is. Links are relative, so it also works from a
+sub-path.
+
+## What doesn't work on a static copy
+
+These pieces depend on the WordPress server, so they need a replacement before launch:
+
+- **Events calendar filters** (month/week/day/search on `/events/`) – they ask WordPress
+  for data. The event detail pages themselves are copied.
+- **Site search** (the sidebar search box on event pages) and the comment form on the
+  default "Hello world!" post.
+
+Sign-up, connect and giving forms go to Church Center (Planning Center), so they keep
+working.
+
+Removed on purpose:
+
+- **Google Tag Manager** (`GTM-M7XP4XFN`), so preview visits don't show up in the church's
+  analytics. Add it back at launch.
+- **CleanTalk anti-spam**, WordPress feed/oEmbed/xmlrpc links and the emoji script, which
+  all need WordPress.
+
+Third-party embeds (Subsplash sermons/livestream, Google Maps, YouTube, Church Center
+giving and forms) are kept as they are on the live site.
+
+## Refreshing the copy
+
+```sh
+wget -i tools/urls.txt --page-requisites --convert-links --adjust-extension \
+  --span-hosts --domains=radiantcitychurch.org --no-host-directories -e robots=off \
+  --restrict-file-names=windows -P mirror
+python3 tools/finalize.py mirror   # fetch leftover assets, relative links, clean names
+python3 tools/strip.py mirror      # remove analytics and WordPress-only scripts
+```
+
+Elementor loads some scripts on demand (`wp-content/plugins/elementor/assets/js/chunks/`,
+`elementor-pro/assets/js/*.bundle.min.js`); copy those across from `site/` or download them
+again. `tools/check.js` (Playwright) opens every page and lists any missing file.
