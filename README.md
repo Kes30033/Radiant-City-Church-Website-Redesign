@@ -1,5 +1,7 @@
 # Radiant City Church website
 
+**Preview:** https://kes30033.github.io/Radiant-City-Church-Website-Redesign/
+
 A one-to-one static copy of https://radiantcitychurch.org, taken on 18 December 2026.
 It is the starting point for the redesign. No domain is connected yet; that waits for
 approval from the church leaders.
