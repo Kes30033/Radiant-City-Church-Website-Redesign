@@ -2,63 +2,70 @@
 
 **Preview:** https://kes30033.github.io/Radiant-City-Church-Website-Redesign/
 
-A one-to-one static copy of https://radiantcitychurch.org, taken on 18 December 2026.
-It is the starting point for the redesign. No domain is connected yet; that waits for
-approval from the church leaders.
+The Radiant City Church website (https://radiantcitychurch.org), rebuilt as a plain static
+site with no WordPress. It looks the same as the current site and is the starting point for
+the redesign. No domain is connected yet; that waits for approval from the church leaders.
 
 ## What's here
 
-- `site/` – the full website: 57 pages (every page, event and archive page in the live
-  site's sitemap) plus all the images, fonts, styles and scripts they use. Every file is
-  served locally; nothing loads from the WordPress server.
-- `tools/` – the scripts used to build the copy, so it can be refreshed from the live site.
-
-## Preview it
-
-```sh
-cd site
-python3 -m http.server 8000
+```
+site/
+  index.html, about/, guests/, sermons/, events/<event>/ ...   one folder per page (53 pages)
+  assets/css/site.css            styles shared by every page
+  assets/css/pages/<page>.css    styles used only by that page
+  assets/js/site.js              the only script (menu, slideshow, pop-ups, videos, tabs)
+  assets/fonts/, assets/img/     fonts and icons
+  images/YYYY/MM/                photos (WebP)
+  files/                         PDFs (reading plan, City Group guides, ...)
+tools/                           scripts used to build this from the WordPress site
 ```
 
-Then open http://localhost:8000. Any static host (Netlify, Cloudflare Pages, GitHub Pages,
-Vercel) can serve the `site/` folder as is. Links are relative, so it also works from a
-sub-path.
+Each page is a normal HTML file: change the text in it and push to `main`, and the preview
+updates about two minutes later.
 
-## What doesn't work on a static copy
+## How it was rebuilt
 
-These pieces depend on the WordPress server, so they need a replacement before launch:
+The WordPress site loaded 32 scripts and 46 stylesheets on every page (jQuery,
+Elementor, Elementor Pro, The Plus Addons, Modern Events Calendar, Astra and more). The
+rebuild keeps each page's layout and content and drops all of that:
 
-- **Events calendar filters** (month/week/day/search on `/events/`) – they ask WordPress
-  for data. The event detail pages themselves are copied.
-- **Site search** (the sidebar search box on event pages) and the comment form on the
-  default "Hello world!" post.
+| | WordPress copy | Rebuild |
+|---|---|---|
+| Scripts per page | 32 files, 1.5 MB | 1 file, 8 KB |
+| Stylesheets per page | 46 files, 1.7 MB | 2 files, about 230 KB |
+| Home page HTML | 165 KB | 40 KB |
+| Whole site | 85 MB | 71 MB |
 
-Sign-up, connect and giving forms go to Church Center (Planning Center), so they keep
-working.
+- YouTube videos show a thumbnail and only load the player when clicked (the Sermons
+  page used to load 190 players).
+- Sermon series open in pop-up windows again. They were broken on the WordPress copy.
+- Default WordPress leftovers are gone: the "Hello world!" post, archive and category pages,
+  and the Recent Posts / Comments / Archives boxes on event pages.
 
-Removed on purpose:
+Every page was checked against the WordPress copy with full-page screenshots at desktop
+(1440px) and phone (390px) widths.
 
-- **Google Tag Manager** (`GTM-M7XP4XFN`), so preview visits don't show up in the church's
+Steps (run once, kept for reference):
+
+```sh
+python3 tools/rebuild.py <wordpress-copy> <output>   # clean HTML, collect CSS, move assets
+node tools/purge.mjs <output>                         # drop unused CSS rules, minify
+python3 tools/rebuild.py --finish <output>            # drop classes nothing uses
+```
+
+`purge.mjs` needs `npm i purgecss lightningcss`. The WordPress copy itself is in the git
+history (commit `bf7348d`).
+
+## Not working yet
+
+- **Events calendar** (`/events/`): it showed "No event found" on the WordPress copy too,
+  because its list came from WordPress. Upcoming events need a new source, such as Church
+  Center or a simple list in the page.
+- **Google Tag Manager** was removed so preview visits don't count in the church's
   analytics. Add it back at launch.
-- **CleanTalk anti-spam**, WordPress feed/oEmbed/xmlrpc links and the emoji script, which
-  all need WordPress.
 
-Third-party embeds (Subsplash sermons/livestream, Google Maps, YouTube, Church Center
-giving and forms) are kept as they are on the live site.
-
-## Refreshing the copy
-
-```sh
-wget -i tools/urls.txt --page-requisites --convert-links --adjust-extension \
-  --span-hosts --domains=radiantcitychurch.org --no-host-directories -e robots=off \
-  --restrict-file-names=windows -P mirror
-python3 tools/finalize.py mirror   # fetch leftover assets, relative links, clean names
-python3 tools/strip.py mirror      # remove analytics and WordPress-only scripts
-```
-
-Elementor loads some scripts on demand (`wp-content/plugins/elementor/assets/js/chunks/`,
-`elementor-pro/assets/js/*.bundle.min.js`); copy those across from `site/` or download them
-again. `tools/check.js` (Playwright) opens every page and lists any missing file.
+Sign-up, giving and contact links go to Church Center (Planning Center), and sermons and
+livestream use Subsplash and YouTube, so all of these keep working.
 
 ## Shareable preview
 
@@ -67,9 +74,11 @@ The preview is marked `noindex` and has a `robots.txt` that blocks crawlers, so 
 shows up in search results next to the real site. Drop that step when this goes live on
 the church's domain.
 
-## Speed
+## Preview locally
 
-`tools/optimize.py site` re-encodes every uploaded JPEG/PNG as WebP (max 2400px wide,
-quality 82), rewrites all references and lazy-loads images below the fold. On 18 Dec 2026
-this took the site from 322 MB to 85 MB and roughly halved page weight (home 15 MB to 7 MB,
-About 20 MB to 6 MB). Run it again after any fresh copy from the live site.
+```sh
+cd site
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
