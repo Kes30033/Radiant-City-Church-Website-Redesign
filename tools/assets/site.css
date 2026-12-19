@@ -10,6 +10,9 @@
 /* Desktop drop-down menus open on hover or keyboard focus */
 .elementor-nav-menu--main .menu-item-has-children:hover > .sub-menu,
 .elementor-nav-menu--main .menu-item-has-children:focus-within > .sub-menu { display: block !important; }
+/* Drop-down boxes grow to fit their longest item instead of a fixed width */
+.elementor-nav-menu--main .sub-menu { width: max-content !important; min-width: 12em; }
+.elementor-nav-menu--main .sub-menu a { white-space: nowrap; }
 .elementor-nav-menu--dropdown .sub-menu { display: none; }
 .elementor-nav-menu--dropdown .rc-open > .sub-menu { display: block; }
 
@@ -54,3 +57,8 @@ dialog.rc-popup .rc-popup-close { position: sticky; top: 0; float: right; z-inde
   background: transparent; color: #3D3934; font-size: 34px; font-weight: 300; line-height: 44px; cursor: pointer; }
 dialog.rc-popup .rc-popup-close:hover, dialog.rc-popup .rc-popup-close:focus-visible { background: transparent; color: #F89D23; }
 .rc-noscroll { overflow: hidden; }
+
+/* Event pages have no hero image under the transparent header: give the nav row its own space and a dark background */
+body.single-mec-events .elementor-50 .elementor-element.elementor-element-1832d707,
+body.post-type-archive-mec-events .elementor-50 .elementor-element.elementor-element-1832d707 { margin-bottom: 0 !important; background-color: #3D3934 !important; }
+body.single-mec-events .site-content, body.post-type-archive-mec-events .site-content { padding-top: 40px; }
