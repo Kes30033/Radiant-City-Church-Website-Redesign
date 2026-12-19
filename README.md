@@ -66,3 +66,10 @@ again. `tools/check.js` (Playwright) opens every page and lists any missing file
 The preview is marked `noindex` and has a `robots.txt` that blocks crawlers, so it never
 shows up in search results next to the real site. Drop that step when this goes live on
 the church's domain.
+
+## Speed
+
+`tools/optimize.py site` re-encodes every uploaded JPEG/PNG as WebP (max 2400px wide,
+quality 82), rewrites all references and lazy-loads images below the fold. On 18 Dec 2026
+this took the site from 322 MB to 85 MB and roughly halved page weight (home 15 MB to 7 MB,
+About 20 MB to 6 MB). Run it again after any fresh copy from the live site.
