@@ -62,3 +62,42 @@ dialog.rc-popup .rc-popup-close:hover, dialog.rc-popup .rc-popup-close:focus-vis
 body.single-mec-events .elementor-50 .elementor-element.elementor-element-1832d707,
 body.post-type-archive-mec-events .elementor-50 .elementor-element.elementor-element-1832d707 { margin-bottom: 0 !important; background-color: #3D3934 !important; }
 body.single-mec-events .site-content, body.post-type-archive-mec-events .site-content { padding-top: 40px; }
+
+/* ---------- Phone layout polish (Kes, 2026-12-19) ---------- */
+@media (max-width: 767px) {
+  /* Inner-page banners: start the title below the logo and menu button instead of beside them */
+  body:not(.home) .entry-content > .elementor > section.elementor-section:first-of-type { padding-top: 180px !important; }
+
+  /* Team cards on About and sermon series: two per row instead of one huge card per screen */
+  .elementor-274 .elementor-element-f11dab2 .elementor-column, .elementor-274 .elementor-element-3889c7d .elementor-column, .elementor-274 .elementor-element-fa25d0d .elementor-column, .elementor-274 .elementor-element-8c833d3 .elementor-column, .elementor-274 .elementor-element-b9c3083 .elementor-column,
+  .elementor-1272 .elementor-col-33 { width: 50% !important; }
+  .elementor-274 .elementor-element-478d7475 .elementor-column > .elementor-widget-wrap, .elementor-274 .elementor-element-f11dab2 .elementor-column > .elementor-widget-wrap, .elementor-274 .elementor-element-3889c7d .elementor-column > .elementor-widget-wrap, .elementor-274 .elementor-element-fa25d0d .elementor-column > .elementor-widget-wrap, .elementor-274 .elementor-element-8c833d3 .elementor-column > .elementor-widget-wrap, .elementor-274 .elementor-element-b9c3083 .elementor-column > .elementor-widget-wrap { margin: 4px !important; padding: 12px 4px !important; }
+  .elementor-274 .elementor-element-478d7475 h2.elementor-heading-title, .elementor-274 .elementor-element-f11dab2 h2.elementor-heading-title, .elementor-274 .elementor-element-3889c7d h2.elementor-heading-title, .elementor-274 .elementor-element-fa25d0d h2.elementor-heading-title, .elementor-274 .elementor-element-8c833d3 h2.elementor-heading-title, .elementor-274 .elementor-element-b9c3083 h2.elementor-heading-title { font-size: 15px !important; line-height: 1.25 !important; }
+  .elementor-274 .elementor-element-478d7475 .elementor-view-default + .elementor-widget h2.elementor-heading-title, .elementor-274 .elementor-element-f11dab2 .elementor-view-default + .elementor-widget h2.elementor-heading-title, .elementor-274 .elementor-element-3889c7d .elementor-view-default + .elementor-widget h2.elementor-heading-title, .elementor-274 .elementor-element-fa25d0d .elementor-view-default + .elementor-widget h2.elementor-heading-title, .elementor-274 .elementor-element-8c833d3 .elementor-view-default + .elementor-widget h2.elementor-heading-title, .elementor-274 .elementor-element-b9c3083 .elementor-view-default + .elementor-widget h2.elementor-heading-title { font-size: 10px !important; overflow-wrap: anywhere; font-weight: 400 !important; }
+  .elementor-1272 .elementor-col-33 > .elementor-widget-wrap { padding: 6px !important; }
+  .elementor-1272 .elementor-col-33 h2.elementor-heading-title { font-size: 12px !important; line-height: 1.3 !important; }
+  .elementor-1272 .elementor-col-33 .elementor-widget:not(:last-child) { margin-bottom: 6px !important; }
+
+  .elementor-274 .elementor-element-478d7475 .elementor-widget-image img, .elementor-274 .elementor-element-f11dab2 .elementor-widget-image img, .elementor-274 .elementor-element-3889c7d .elementor-widget-image img, .elementor-274 .elementor-element-fa25d0d .elementor-widget-image img, .elementor-274 .elementor-element-8c833d3 .elementor-widget-image img, .elementor-274 .elementor-element-b9c3083 .elementor-widget-image img { width: 100% !important; max-width: 150px !important; height: auto !important; aspect-ratio: 1 / 1; }
+  .elementor-274 .elementor-element-478d7475 > .elementor-container, .elementor-274 .elementor-element-f11dab2 > .elementor-container, .elementor-274 .elementor-element-3889c7d > .elementor-container, .elementor-274 .elementor-element-fa25d0d > .elementor-container, .elementor-274 .elementor-element-8c833d3 > .elementor-container, .elementor-274 .elementor-element-b9c3083 > .elementor-container { flex-wrap: wrap !important; justify-content: center !important; }
+  /* Sermon series: one continuous two-column grid instead of rows of three that leave holes */
+  .elementor-1272 { display: flex; flex-wrap: wrap; align-items: flex-start; }
+  .elementor-1272 > section { width: 100%; }
+  .elementor-1272 > section:has(> .elementor-container > .elementor-col-33),
+  .elementor-1272 > section:has(> .elementor-container > .elementor-col-33) > .elementor-container { display: contents !important; }
+  .elementor-1272 .elementor-col-33 img { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; object-fit: cover; }
+  .elementor-274 .elementor-element-478d7475 .elementor-view-default + .elementor-widget h2.elementor-heading-title { font-size: 13px !important; }
+  /* Events calendar view switcher: five equal buttons that fit their labels */
+  .post-type-archive-mec-events .mec-totalcal-view { display: flex !important; }
+  .post-type-archive-mec-events .mec-totalcal-view span { flex: 1 1 0; width: auto !important; min-width: 0 !important; padding: 0 2px !important; text-align: center; }
+  /* Tab buttons (e.g. Radiant Kids / A18 / City Groups) sit on one tidy row */
+  .plus-tabs-nav { display: flex !important; flex-wrap: nowrap !important; gap: 6px; }
+  .plus-tabs-nav > li { flex: 1 1 0; margin: 0 !important; min-width: 0; }
+  .plus-tabs-nav .elementor-tab-title { width: 100% !important; padding: 12px 4px !important; text-align: center; white-space: nowrap; font-size: 13px !important; }
+
+  /* Footer fine print readable */
+  .elementor-location-footer .elementor-element-17ffd8b p, .elementor-location-footer .elementor-element-b00de61 p { font-size: 12px !important; }
+}
+
+/* "Read Bio" toggles look like buttons */
+.elementor-274 .plus-accordion-header { display: block; text-align: center; padding: 8px 12px !important; border-radius: 6px; font-weight: 600; cursor: pointer; }
