@@ -220,7 +220,7 @@ def convert_page(old_root, rel, assets, css_registry, page_inline):
         anim_attrs(el, d)
         if d.get('background_background') == 'slideshow':
             urls = [g['url'] for g in d.get('background_slideshow_gallery', [])]
-            el['data-slideshow'] = json.dumps(urls)
+            el['data-slideshow'] = json.dumps(urls, ensure_ascii=False)
         if d.get('sticky') == 'bottom':
             el['data-sticky'] = 'bottom'
         if d.get('motion_fx_rotateZ_effect') == 'yes':
@@ -316,7 +316,7 @@ def convert_page(old_root, rel, assets, css_registry, page_inline):
 
 
 # Only ASCII whitespace ends a path: Mac screenshot names contain U+202F.
-ATTR_REF = re.compile(r'''((?:\.\./)*(?:wp-content|wp-includes)/[^"' \t\r\n,)&<>]+)''')
+ATTR_REF = re.compile(r'''((?:\.\.\\?/)*(?:wp-content|wp-includes)\\?/[^"' \t\r\n,)&<>]+)''')
 
 
 def rewrite_html_refs(text, rel, assets):
@@ -328,7 +328,8 @@ def rewrite_html_refs(text, rel, assets):
         if not old or not os.path.isfile(os.path.join(assets.old, old)):
             return ref
         assets.used.add(old)
-        return rel_from(assets.new_path(old), rel)
+        new = rel_from(assets.new_path(old), rel)
+        return new.replace('/', '\\/') if '\\/' in ref else new
     return ATTR_REF.sub(sub, text)
 
 
