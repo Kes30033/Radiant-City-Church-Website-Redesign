@@ -433,7 +433,9 @@ def main():
             return m.group(1) + 'https://radiantcitychurch.org/' + path + '"'
         out = re.sub(r'(<meta content=")((?:\.\./)*images/[^"]+)"', absolute, out)
         out = re.sub(r'\n\s*\n+', '\n', out)
-        dst = os.path.join(new, rel, 'index.html')
+        # typo in the WordPress content: a paragraph break in the middle of "families"
+        out = out.replace('empower fam</p><p>ilies', 'empower families')
+        dst =os.path.join(new, rel, 'index.html')
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         open(dst, 'w', encoding='utf-8').write(out)
         manifest[rel] = page_css_rel
