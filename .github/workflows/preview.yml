@@ -29,11 +29,11 @@ jobs:
       - name: Keep the preview out of search engines
         run: |
           cp -r site _preview
+          find _preview -name '*.html' -exec perl -pi -e \
+            's{<meta[^>]*name="robots"[^>]*>}{<meta name="robots" content="noindex, nofollow">}g' {} +
+          # Share-preview images (og:image etc.) point at the church's domain; point them here instead.
           find _preview -name '*.html' -exec sed -i \
-            "s|<meta name='robots' content='[^']*' />|<meta name='robots' content='noindex, nofollow' />|" {} +
-          # Share-preview images (og:image etc.) point at the live domain; point them here instead.
-          find _preview -name '*.html' -exec sed -i \
-            's|https://radiantcitychurch.org/wp-content/|https://kes30033.github.io/Radiant-City-Church-Website-Redesign/wp-content/|g' {} +
+            's|https://radiantcitychurch.org/images/|https://kes30033.github.io/Radiant-City-Church-Website-Redesign/images/|g' {} +
           printf 'User-agent: *\nDisallow: /\n' > _preview/robots.txt
           touch _preview/.nojekyll
       - uses: actions/configure-pages@v6
