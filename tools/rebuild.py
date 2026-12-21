@@ -435,6 +435,7 @@ def main():
         out = re.sub(r'\n\s*\n+', '\n', out)
         # typo in the WordPress content: a paragraph break in the middle of "families"
         out = out.replace('empower fam</p><p>ilies', 'empower families')
+        out = out.replace('Site Design: Bridge the Gap', 'Web designed by Bridge The Gap')
         dst =os.path.join(new, rel, 'index.html')
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         open(dst, 'w', encoding='utf-8').write(out)
