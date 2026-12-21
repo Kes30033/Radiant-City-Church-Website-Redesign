@@ -34,6 +34,9 @@ jobs:
           # Share-preview images (og:image etc.) point at the church's domain; point them here instead.
           find _preview -name '*.html' -exec sed -i \
             's|https://radiantcitychurch.org/images/|https://kes30033.github.io/Radiant-City-Church-Website-Redesign/images/|g' {} +
+          # The 404 page and sitemap are written for the church's domain root; point them at this folder.
+          sed -i 's|<base href="/"/>|<base href="/Radiant-City-Church-Website-Redesign/"/>|' _preview/404.html
+          sed -i 's|https://radiantcitychurch.org/|https://kes30033.github.io/Radiant-City-Church-Website-Redesign/|g' _preview/sitemap.xml
           printf 'User-agent: *\nDisallow: /\n' > _preview/robots.txt
           touch _preview/.nojekyll
       - uses: actions/configure-pages@v6
